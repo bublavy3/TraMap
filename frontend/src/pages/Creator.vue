@@ -239,6 +239,7 @@ function detectPointOnRouteSegment(p1, p2, clickPoint) {
 }
 
 function splitRoute(routeId, coordinates) {
+  const BEND_POINT_DISTANCE_TOLERANCE = 0.0002 // around 20 meters
   const route = routes.value[routeId]
   const stationMap = { ...stations.value, ...junctions.value }  // '...' copies the array's elements
 
@@ -249,13 +250,23 @@ function splitRoute(routeId, coordinates) {
     const p1 = allPoints[i]
     const p2 = allPoints[i + 1]
     if (detectPointOnRouteSegment(p1, p2, coordinates)) {
-      const firstSubRoutePoints = allPoints.slice(1, i + 1)
-      const secondSubRoutePoints = allPoints.slice(i + 1, allPoints.length)
+      const junctionIsP1 = getDistance(coordinates, p1) < BEND_POINT_DISTANCE_TOLERANCE
+      const junctionIsP2 = !junctionIsP1 && getDistance(coordinates, p2) < BEND_POINT_DISTANCE_TOLERANCE
+      let junctionCoordinates
+      if (junctionIsP1) {
+        junctionCoordinates = p1
+      } else if (junctionIsP2) {
+        junctionCoordinates = p2
+      } else {
+        junctionCoordinates = coordinates
+      }
+      const firstSubRoutePoints = allPoints.slice(1, junctionIsP1 ? i : i + 1)
+      const secondSubRoutePoints = allPoints.slice(junctionIsP2 ? i + 2 : i + 1, allPoints.length - 1)
       const junction = {
         id: Date.now(),
-        lat: coordinates.lat,
-        lng: coordinates.lng,
-        name: `(${coordinates.lat.toFixed(4)} ${coordinates.lng.toFixed(4)})`  // toFixed does rounding (to 4 digits after decimal separator)
+        lat: junctionCoordinates.lat,
+        lng: junctionCoordinates.lng,
+        name: `(${junctionCoordinates.lat.toFixed(4)} ${junctionCoordinates.lng.toFixed(4)})`  // toFixed does rounding (to 4 digits after decimal separator)
       }
       const firstSubRoute = {
         id: Date.now() + 1,

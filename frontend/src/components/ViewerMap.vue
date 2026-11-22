@@ -28,6 +28,7 @@ function handleMapReady(readyMap) {
 
   stationLayerGroup = L.layerGroup().addTo(map)
   lineLayerGroup = L.layerGroup().addTo(map)
+  map.on("zoomend", renderLinesLayer)
   renderStationsLayer()
   renderLinesLayer()
   if (props.mode === "osm") {

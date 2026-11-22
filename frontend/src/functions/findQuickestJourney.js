@@ -114,7 +114,7 @@ export function findQuickestJourney(startStationId, endStationId, startTime, lin
         }
 
         if (connection[DEP_STATION] === startStationIndex) {
-            if (tripBoardings[trip] < bestBoardings || (tripBoardings[trip] === bestBoardings && connection[DEP_TIME] > bestDeparture)) {
+            if (connection[DEP_TIME] >= startTime && (tripBoardings[trip] < bestBoardings || (tripBoardings[trip] === bestBoardings && connection[DEP_TIME] > bestDeparture))) {
                 bestBoardings = tripBoardings[trip]
                 bestDeparture = connection[DEP_TIME]
                 bestEnter = i

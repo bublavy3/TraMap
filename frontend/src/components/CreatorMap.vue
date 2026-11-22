@@ -44,6 +44,7 @@ function handleMapReady(readyMap) {
   junctionLayerGroup = L.layerGroup().addTo(map)
   routeLayerGroup = L.layerGroup().addTo(map)
   lineLayerGroup = L.layerGroup().addTo(map)
+  map.on("zoomend", renderLinesLayer)
 
   map.on("contextmenu", event => {
     event.originalEvent.preventDefault()
