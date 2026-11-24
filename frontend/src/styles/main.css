@@ -3,14 +3,18 @@
     color: black !important;
     font-size: calc(14px * var(--symbol-scale, 1)); /* 1 is the fallback value */
     font-weight: bold;
-    min-width: 5rem;
-    text-align: left;
+    line-height: 1.1;
 
     text-shadow:
             -1px -1px 0 white,
             1px -1px 0 white,
             -1px  1px 0 white,
             1px  1px 0 white;
+}
+
+.station-label > div {
+    position: absolute;
+    width: max-content;
 }
 
 .line-badge {

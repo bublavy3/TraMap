@@ -45,23 +45,26 @@ function handleMapReady(readyMap) {
   routeLayerGroup = L.layerGroup().addTo(map)
   lineLayerGroup = L.layerGroup().addTo(map)
   map.on("zoomend", renderLinesLayer)
+  map.on("moveend", () => { // moveend is always fired after zoomend by Leaflet, so this also reacts to zoom
+    renderStationsLayer()
+  })
 
   map.on("contextmenu", event => {
     event.originalEvent.preventDefault()
     emit("mapRightClick", event.latlng)
   })
 
-  renderStationsLayer()
   renderJunctionsLayer()
   renderRoutesLayer()
   renderLinesLayer()
+  renderStationsLayer()
   if (props.mode === "osm") {
     fitNetwork(map, props.stations)
   }
 }
 
 function renderStationsLayer() {
-  renderStations(stationLayerGroup, props.stations, stationId => emit("stationRightClick", stationId))
+  renderStations(map, stationLayerGroup, lineLayerGroup, props.stations, stationId => emit("stationRightClick", stationId))
 }
 
 function renderJunctionsLayer() {
@@ -112,22 +115,22 @@ watch(() => props.stations, () => { // project loading replaces the stations obj
 watch(() => props.junctions, () => {
   renderJunctionsLayer()
   renderRoutesLayer()
-  renderLinesLayer()
 }, { deep: true })
 
 watch(() => props.showJunctions, renderJunctionsLayer)
 
 watch(() => props.routes, () => {
   renderRoutesLayer()
-  renderLinesLayer()
 }, { deep: true })
 
 watch(() => props.lines, () => {
   renderLinesLayer()
+  renderStationsLayer()
 }, { deep: true })
 
 watch(() => props.hideLines, () => {
   renderLinesLayer()
+  renderStationsLayer()
 })
 
 watch(() => props.currentRoute, () => {

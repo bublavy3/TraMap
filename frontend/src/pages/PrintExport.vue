@@ -83,8 +83,8 @@ function renderLayers(map, project) {
   const stationLayerGroup = L.layerGroup().addTo(map)
   const lineLayerGroup = L.layerGroup().addTo(map)
   const symbolScale = project.mode === "image" ? Number(project.symbolScale) : 1
-  renderStations(stationLayerGroup, project.stations, null, symbolScale)
   renderLines(lineLayerGroup, project.lines || {}, project.routes || {}, project.stations, project.junctions || {}, null, symbolScale)
+  renderStations(map, stationLayerGroup, lineLayerGroup, project.stations, null, symbolScale)
   map.invalidateSize({ // make Leaflet map fit the dimensions set
     pan: false // do not shift center of map
   })
@@ -97,7 +97,7 @@ function renderLayers(map, project) {
   </main>
 </template>
 
-<style> /* style cannot be scoped as station-label span would be out of reach */
+<style> /* TODO now style probably can be scoped */
 html, body, #app {
   margin: 0;
   padding: 0;
@@ -106,16 +106,5 @@ html, body, #app {
 .print-page {
   width: max-content;
   height: max-content;
-}
-
-.station-label span { /* same styling as in BaseMap */
-  color: black;
-  font-size: calc(14px * var(--symbol-scale, 1));
-  font-weight: bold;
-  text-shadow:
-      -1px -1px 0 white,
-      1px -1px 0 white,
-      -1px  1px 0 white,
-      1px  1px 0 white;
 }
 </style>

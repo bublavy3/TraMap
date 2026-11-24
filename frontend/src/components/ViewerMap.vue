@@ -1,5 +1,4 @@
 <script setup>
-import { watch } from "vue"
 import BaseMap from "./BaseMap.vue"
 import L from "leaflet"
 import { renderStations } from "../functions/renderStations.js"
@@ -29,35 +28,25 @@ function handleMapReady(readyMap) {
   stationLayerGroup = L.layerGroup().addTo(map)
   lineLayerGroup = L.layerGroup().addTo(map)
   map.on("zoomend", renderLinesLayer)
-  renderStationsLayer()
+  map.on("moveend", () => { // moveend is always fired after zoomend by Leaflet
+    setTimeout(() => {
+      renderStationsLayer()
+    }, 0)
+  })
   renderLinesLayer()
+  renderStationsLayer()
   if (props.mode === "osm") {
     fitNetwork(map, props.stations)
   }
 }
 
 function renderStationsLayer() {
-  renderStations(stationLayerGroup, props.stations )  // TODO give callback for opening timetable
+  renderStations(map, stationLayerGroup, lineLayerGroup, props.stations )  // TODO give callback for opening timetable
 }
 
 function renderLinesLayer() {
   renderLines(lineLayerGroup, props.lines, props.routes, props.stations, props.junctions)
 }
-
-watch(() => props.stations, () => {
-  renderStationsLayer()
-  renderLinesLayer()
-}, { deep: true })
-
-watch(() => props.junctions, () => {
-  renderLinesLayer()
-}, { deep: true })
-
-watch(() => props.routes, () => {
-  renderLinesLayer()
-}, { deep: true })
-
-watch(() => props.lines, renderLinesLayer, { deep: true })
 </script>
 
 <template>

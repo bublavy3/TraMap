@@ -89,12 +89,13 @@ Feel free to inspect the code and roam around the live website instead.
 | 17.5. 2026  | Improve home page                                                            | In progress |
 | 22.8. 2026  | Implement routes and junctions                                               | Done        |
 | 22.9. 2026  | Implement simple line placement                                              | Done        |
-| 25.9. 2026  | Implement line trunks with minimum crossings                                 | In progress |
+| 25.9. 2026  | Implement line trunks with minimum crossings                                 | Done        |
 | 8.10. 2026  | Implement timetable generation and linking of schedules                      | Done        |
 | 12.10. 2026 | Database design and persistance                                              | Done        |
 | 16.10. 2026 | Deploy the app to the public website                                         | In Progress |
 | 29.10. 2026 | Implement pathfinding                                                        | Done        |
 | 8.11. 2026  | Implement map export                                                         | Done        |
+| 22.11. 2026 | Make label placement intelligent                                             | Done        |
 
 
 
